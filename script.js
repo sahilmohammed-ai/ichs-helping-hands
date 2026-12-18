@@ -63,6 +63,58 @@ document.querySelectorAll(".strip__item img, .event__img img, .event__thumbs img
 lightbox.addEventListener("click", (e) => { if (e.target !== lightboxImg) closeLightbox(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lightbox.hidden) closeLightbox(); });
 
+/* ---------- Past events gallery ---------- */
+const eventsTrack = document.getElementById("eventsTrack");
+if (eventsTrack) {
+  const slides = [...eventsTrack.children];
+  const prev = document.getElementById("eventsPrev");
+  const next = document.getElementById("eventsNext");
+  const dotsBox = document.getElementById("eventsDots");
+  let current = 0;
+
+  const dots = slides.map((slide, i) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "events__dot";
+    dot.setAttribute("aria-label", `Show ${slide.querySelector("h3").textContent}`);
+    dot.addEventListener("click", () => goTo(i));
+    dotsBox.appendChild(dot);
+    return dot;
+  });
+
+  const update = (i) => {
+    current = i;
+    slides.forEach((slide, n) => { slide.inert = n !== i; });
+    dots.forEach((dot, n) => dot.setAttribute("aria-current", n === i));
+    prev.setAttribute("aria-disabled", i === 0);
+    next.setAttribute("aria-disabled", i === slides.length - 1);
+  };
+  const goTo = (i, smooth = !reduceMotion) => {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    update(i);
+    eventsTrack.scrollTo({ left: slides[i].offsetLeft, behavior: smooth ? "smooth" : "instant" });
+  };
+
+  prev.addEventListener("click", () => goTo(current - 1));
+  next.addEventListener("click", () => goTo(current + 1));
+  document.getElementById("events").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); goTo(current + 1); }
+  });
+
+  // after a swipe settles, match the dots and arrows to the event on screen
+  let settle;
+  eventsTrack.addEventListener("scroll", () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      const step = slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 1;
+      update(Math.round(eventsTrack.scrollLeft / step));
+    }, 120);
+  }, { passive: true });
+  window.addEventListener("resize", () => goTo(current, false));
+  update(0);
+}
+
 /* ---------- Scroll reveal ---------- */
 const io = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {

@@ -195,10 +195,11 @@
         <h2 class="heading heading--light">Past <span class="script">events</span></h2>
       </div>
 
-      <!-- Events run oldest to newest; alternate "event" and "event event--flip".
+      <!-- One event shows at a time, oldest to newest. Copy an <article class="event"> to add one; the arrows and dots update themselves.
            class="todo" marks text Chris still needs to provide: swap in the real text and delete class="todo". -->
-      <div class="timeline">
-        <article class="event reveal">
+      <div class="events reveal" id="events" role="region" aria-roledescription="carousel" aria-label="Past events">
+        <div class="events__track" id="eventsTrack">
+        <article class="event">
           <div class="event__img"><img src="images/festival-of-lights/group-tree.jpg" alt="Volunteers in front of the lit tree at the Festival of Lights" loading="lazy" /></div>
           <div class="event__body">
             <p class="event__date">December 4, 2026</p>
@@ -215,7 +216,7 @@
           </div>
         </article>
 
-        <article class="event event--flip reveal">
+        <article class="event">
           <div class="event__img"><img src="images/ku-party-prep/group.jpg" alt="Group photo in a living room decorated for Christmas" loading="lazy" /></div>
           <div class="event__body">
             <p class="event__date">December 5, 2026</p>
@@ -232,7 +233,7 @@
           </div>
         </article>
 
-        <article class="event reveal">
+        <article class="event">
           <div class="event__img"><img src="images/wintergrams/group-classroom.jpg" alt="Members around a classroom table during Wintergrams week" loading="lazy" /></div>
           <div class="event__body">
             <p class="event__date">December 7 – 11, 2026</p>
@@ -249,7 +250,7 @@
           </div>
         </article>
 
-        <article class="event event--flip reveal">
+        <article class="event">
           <div class="event__img"><img src="images/christmas-party/food-table.jpg" alt="Two members at the food table under a Merry Christmas sign" loading="lazy" style="object-position:50% 41%" /></div>
           <div class="event__body">
             <p class="event__date">December 12, 2026</p>
@@ -265,6 +266,13 @@
             </div>
           </div>
         </article>
+        </div>
+
+        <div class="events__nav">
+          <button type="button" class="events__arrow" id="eventsPrev" aria-label="Previous event"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="events__dots" id="eventsDots"></div>
+          <button type="button" class="events__arrow" id="eventsNext" aria-label="Next event"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
       </div>
     </div>
   </section>
