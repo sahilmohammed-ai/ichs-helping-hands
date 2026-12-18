@@ -27,15 +27,7 @@ document.querySelectorAll("#navLinks a").forEach((a) =>
   })
 );
 
-/* ---------- Hero parallax ---------- */
-const heroBg = document.querySelector(".hero__bg");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (heroBg && !reduceMotion) {
-  window.addEventListener("scroll", () => {
-    const y = window.scrollY;
-    if (y < window.innerHeight) heroBg.style.transform = `translateY(${y * 0.3}px) scale(1.05)`;
-  }, { passive: true });
-}
 
 /* ---------- Photo strip: duplicate items for a seamless loop ---------- */
 const track = document.getElementById("stripTrack");
@@ -51,7 +43,7 @@ if (track && !reduceMotion) {
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightboxImg");
 const closeLightbox = () => { lightbox.hidden = true; document.body.style.overflow = ""; };
-document.querySelectorAll(".strip__item img, .event__img img, .event__thumbs img").forEach((img) => {
+document.querySelectorAll(".hero__print, .strip__item img, .event__img img, .event__thumbs img").forEach((img) => {
   img.style.cursor = "zoom-in";
   img.addEventListener("click", () => {
     lightboxImg.src = img.src;

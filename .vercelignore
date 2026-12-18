@@ -4,3 +4,6 @@
 
 # Original, full-size photo folders all have a space in their name.
 images/* *
+
+# Hero mockups, for comparing only
+hero-options
