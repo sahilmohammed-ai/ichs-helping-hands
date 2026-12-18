@@ -1,11 +1,6 @@
 .DS_Store
-.claude/
-.vercel
+.claude
+.git
 
-# Original, full-size event photos stay on this computer only.
-# The site uses the web copies in the lowercase folders.
-/images/*
-!/images/festival-of-lights/
-!/images/ku-party-prep/
-!/images/wintergrams/
-!/images/christmas-party/
+# Original, full-size photo folders all have a space in their name.
+images/* *
