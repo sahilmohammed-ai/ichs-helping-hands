@@ -192,7 +192,7 @@ p { margin: 0 0 1em; }
 .hero__print:hover { scale: 1.04; rotate: 0deg; z-index: 3; }
 .hero__print--1 { width: 27vw; aspect-ratio: 4 / 3.1; left: 2.5vw; top: 14%; rotate: -5deg; animation-delay: .3s; }
 .hero__print--2 { width: 20vw; aspect-ratio: 4 / 3.3; right: 8vw; top: 13%; rotate: 4deg; animation-delay: .45s; }
-.hero__print--3 { width: 18vw; aspect-ratio: 1; left: 8vw; bottom: 5%; rotate: 4deg; animation-delay: .6s; }
+.hero__print--3 { width: 18vw; aspect-ratio: 1; object-position: 50% 38%; left: 8vw; bottom: 5%; rotate: 4deg; animation-delay: .6s; }
 .hero__print--4 { width: 27vw; aspect-ratio: 4 / 3.1; right: 2.5vw; bottom: 6%; rotate: -4deg; animation-delay: .75s; }
 @keyframes print-in { from { opacity: 0; translate: 0 30px; } }
 
