@@ -368,7 +368,8 @@ p.todo { border: 1.5px dashed currentColor; border-radius: 10px; padding: 12px 1
 span.todo { border-bottom: 1.5px dashed currentColor; opacity: .8; }
 
 /* ---------- Team ---------- */
-.team__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
+.team__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px 28px; }
+.team__grid .officer { flex: 0 1 240px; }
 .officer { text-align: center; }
 .officer__photo {
   width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
@@ -445,7 +446,8 @@ a.contact__card:hover { transform: translateY(-5px); box-shadow: var(--shadow); 
   .values { grid-template-columns: 1fr; gap: 18px; }
   .form__row { grid-template-columns: 1fr; gap: 0; }
   .updates__grid, .contact__cards { grid-template-columns: 1fr; }
-  .team__grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .team__grid { gap: 28px 20px; }
+  .team__grid .officer { flex-basis: calc(50% - 10px); }
   .officer__bio { font-size: 13.5px; }
   .about__photos { min-height: 360px; }
   /* prints sit above and below the words; the padding keeps that space free */

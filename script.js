@@ -4,8 +4,8 @@
 // Free form backend: make a form at https://formspree.io, then paste its URL here,
 // e.g. "https://formspree.io/f/abcdwxyz". Left empty, the form opens an email instead.
 const FORM_ENDPOINT = "";
-// The club's email address (used by the Contact card and the email fallback above).
-const CLUB_EMAIL = "helpinghands@example.com";
+// The club sponsor's email (used by the Contact card, and where the volunteer form sends answers until FORM_ENDPOINT is set).
+const CLUB_EMAIL = "jmcleeland@alvinisd.net";
 
 /* ---------- Nav ---------- */
 const nav = document.getElementById("nav");
